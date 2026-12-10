@@ -1,17 +1,46 @@
+<div align="center">
+
+<img src="docs/icon.svg" width="112" alt="">
+
 # Comic Dual Page für KOReader
 
-*English: [README.md](README.md)*
+**Zwei Comicseiten nebeneinander im Querformat.**<br>
+Doppelseiten werden erkannt und einzeln gezeigt.
 
-<!-- lang-note -->
-*Funktioniert auf **Deutsch und Englisch**: Menüs und Texte richten sich nach der KOReader-Sprache.*
+![KOReader plugin](https://img.shields.io/badge/KOReader-plugin-2f6f4f) ![Version](https://img.shields.io/github/v/release/Akrota/koreader-comic-dual-page?label=version&color=1f6feb) ![Downloads](https://img.shields.io/github/downloads/Akrota/koreader-comic-dual-page/total?label=downloads&color=2ea043) ![License](https://img.shields.io/badge/license-AGPL--3.0-8b949e)
+
+<a href="https://github.com/Akrota/koreader-comic-dual-page/releases/latest/download/comicdualpage.koplugin.zip"><img src="docs/download-de.svg" height="46" alt="ZIP herunterladen"></a>
+
+[**Installieren**](#installieren) · [**Problem melden**](../../issues) · [**English**](README.md)
+
+</div>
+
+---
 
 > **Basiert auf [ComicReader](https://github.com/KORComic/comicreader.koplugin) 0.0.7 von [KORComic](https://github.com/KORComic)** (AGPL-3.0).
 > Der Doppelseiten-Modus und fast der gesamte Code stammen vom Original. Dies ist eine inoffizielle Fassung, die eine Doppelseiten-Erkennung und ein paar Fehlerbehebungen ergänzt. Alle Credits für das Original-Plugin gehören seinen Autoren. Wenn es dir gefällt, gib bitte auch dem Original einen Stern.
 > Die Idee für die Doppelseiten-Erkennung stammt aus [Pull Request #78](https://github.com/KORComic/comicreader.koplugin/pull/78) von hatlessman. Sie wurde für Version 0.0.7 neu umgesetzt.
 
-ComicReader zeigt im Querformat zwei Comic-Seiten nebeneinander. Das Original paart dabei immer 1+2, 3+4 usw., auch wenn eine Seite schon selbst eine Doppelseite ist. Dann landen zwei Querformat-Seiten nebeneinander.
+## Was es macht
 
-## Neu: Doppelseiten erkennen
+- **Zwei Seiten auf einmal.** E-Reader ins Querformat drehen und lesen wie im gedruckten Comic.
+- **Doppelseiten werden erkannt.** Seiten im Querformat stehen allein, die Seiten davor und danach werden neu gepaart, damit nichts verrutscht.
+- **Cover und Manga.** Erste Seite als Cover, von rechts nach links, automatisch beim Drehen.
+- **Pro Comic.** Die Erkennung lässt sich für jeden Comic abschalten.
+- **Deutsch und Englisch:** das Plugin richtet sich nach der Sprache von KOReader.
+
+<div align="center">
+
+<table>
+<tr><td align="center" valign="top" width="50%"><img src="docs/screenshots/menu.png" width="260" alt="Dual-Page-Menü: Doppelseiten erkennen, erste Seite = Cover, rechts nach links, automatisch an"><br><sub>Dual-Page-Menü: Doppelseiten erkennen, erste Seite = Cover, rechts nach links, automatisch an</sub></td><td align="center" valign="top" width="50%"><img src="docs/screenshots/how-it-works.png" width="260" alt="Hilfetext zum Doppelseiten-Modus"><br><sub>Hilfetext zum Doppelseiten-Modus</sub></td></tr>
+</table>
+
+<sub>Die Bilder zeigen die englische Oberfläche. In einem deutschen KOReader sind die Texte deutsch.</sub>
+
+</div>
+
+<details>
+<summary><b>Neu: Doppelseiten erkennen</b></summary>
 
 Seiten im Querformat (breiter als hoch) gelten als Doppelseite und werden **allein** angezeigt. Die Seiten davor und danach werden passend neu gepaart, damit nichts verrutscht:
 
@@ -28,28 +57,26 @@ Das gilt für Blättern, Springen, Lesezeichen und Eselsohr. Steht eine Seite al
 
 **Geschwindigkeit:** Für die Erkennung muss die Größe jeder Seite bekannt sein. Beim ersten Öffnen eines Comics im Doppelseiten-Modus werden die Seiten bis zur aktuellen Seite einmal vermessen, beim Weiterlesen jeweils die nächsten. Das Ergebnis wird im Comic gespeichert, danach gibt es keine Wartezeit mehr.
 
-## Bildschirmfotos
-
-*Die Bildschirmfotos zeigen die englische Oberfläche; in einem deutschen KOReader sind die Texte deutsch.*
-
-<table>
-<tr><td align="center" valign="top" width="33%"><img src="docs/screenshots/menu.png" width="260" alt="Dual-Page-Menü: Doppelseiten erkennen, erste Seite = Cover, rechts nach links, automatisch an"><br><sub>Dual-Page-Menü: Doppelseiten erkennen, erste Seite = Cover, rechts nach links, automatisch an</sub></td><td align="center" valign="top" width="33%"><img src="docs/screenshots/how-it-works.png" width="260" alt="Hilfetext zum Doppelseiten-Modus"><br><sub>Hilfetext zum Doppelseiten-Modus</sub></td></tr>
-</table>
+</details>
 
 ## Installieren
 
-1. Die ZIP-Datei unter [Releases](../../releases) herunterladen und entpacken, oder dieses Projekt herunterladen.
+1. [**ZIP herunterladen**](https://github.com/Akrota/koreader-comic-dual-page/releases/latest/download/comicdualpage.koplugin.zip) und entpacken. Ältere Versionen stehen unter [Releases](../../releases).
 2. Das Original **`comicreader.koplugin` aus dem `plugins`-Ordner löschen**. Beide verändern dieselben Teile von KOReader und dürfen nicht gleichzeitig installiert sein.
 3. Den Ordner **`comicdualpage.koplugin`** in KOReaders `plugins`-Ordner kopieren. Auf dem Kobo ist das `.adds/koreader/plugins/`.
 4. KOReader neu starten.
 
 Mit ZenOS: Das Original nicht über die ZenOS-Storefront wieder installieren.
 
-## Statistik
+<details>
+<summary><b>Statistik</b></summary>
 
 Wie beim Original: Ohne das angepasste Statistik-Plugin aus dem Original-Projekt zählt KOReaders Lesestatistik im Doppelseiten-Modus eine Doppelansicht als eine Seite. Alles andere funktioniert unabhängig davon.
 
-## Änderungen gegenüber dem Original (AGPL-Hinweis)
+</details>
+
+<details>
+<summary><b>Änderungen gegenüber dem Original (AGPL-Hinweis)</b></summary>
 
 Geändert von Claude (KI von Anthropic) im Oktober 2026:
 
@@ -59,6 +86,23 @@ Geändert von Claude (KI von Anthropic) im Oktober 2026:
 - Fehlerbehebungen: Im Doppelseiten-Modus wird beim Blättern immer die letzte Seite erreicht (Original-Issue #76). Bücher mit fließendem Text (EPUB) sind nicht mehr betroffen (#65). Die Einstellungen im Doppelseiten-Menü lassen sich auch im Hochformat ändern. Am Ende des Menüs steht „Wie funktioniert das?“.
 
 Der vollständige Quellcode liegt in diesem Projekt, unter derselben Lizenz wie das Original.
+
+</details>
+
+## Weitere KOReader-Plugins
+
+<table>
+<tr><td><a href="https://github.com/Akrota/koreader-comic-display"><img src="https://raw.githubusercontent.com/Akrota/koreader-comic-display/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-comic-display"><b>Comic Display</b></a><br>Refresh gegen Ghosting, dunkle Ränder und Uhr für Comics</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-comic-levels"><img src="https://raw.githubusercontent.com/Akrota/koreader-comic-levels/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-comic-levels"><b>Levels / Tonwerte</b></a><br>Tonwertkurve für Comics</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-comic-panel-zoom"><img src="https://raw.githubusercontent.com/Akrota/koreader-comic-panel-zoom/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-comic-panel-zoom"><b>Comic Panel Zoom</b></a><br>Panel-für-Panel-Ansicht (Fork von JorgeTheFox)</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-cbz-converter"><img src="https://raw.githubusercontent.com/Akrota/koreader-cbz-converter/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-cbz-converter"><b>CBZ Converter</b></a><br>Comics, PDF und EPUB auf dem Gerät in CBZ umwandeln</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-folder-to-series"><img src="https://raw.githubusercontent.com/Akrota/koreader-folder-to-series/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-folder-to-series"><b>Folder to series</b></a><br>Comic-Ordner zu Reihen mit Bandnummern</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-drive-library"><img src="https://raw.githubusercontent.com/Akrota/koreader-drive-library/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-drive-library"><b>Drive Library</b></a><br>Google Drive als Cloud-Bibliothek</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-story-recall"><img src="https://raw.githubusercontent.com/Akrota/koreader-story-recall/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-story-recall"><b>Story Recall</b></a><br>Spoilerfreier KI-Rückblick auf Bücher</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-guitar-tab-reader"><img src="https://raw.githubusercontent.com/Akrota/koreader-guitar-tab-reader/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-guitar-tab-reader"><b>Guitar Tab Reader</b></a><br>Gitarren-Tabs und Chords für E-Ink</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-wifi-while-charging"><img src="https://raw.githubusercontent.com/Akrota/koreader-wifi-while-charging/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-wifi-while-charging"><b>Wi-Fi while charging</b></a><br>WLAN anlassen, solange das Gerät lädt</td></tr>
+<tr><td><a href="https://github.com/Akrota/koreader-zen-page-browser-gesture"><img src="https://raw.githubusercontent.com/Akrota/koreader-zen-page-browser-gesture/main/docs/icon.svg" width="40" alt=""></a></td><td><a href="https://github.com/Akrota/koreader-zen-page-browser-gesture"><b>Zen page browser gesture</b></a><br>Geste für den ZenOS-Seitenbrowser</td></tr>
+</table>
 
 ## Getestet auf
 
@@ -71,19 +115,6 @@ Kobo Libra Colour mit KOReader 2026.07.1 und ZenOS.
 - **Änderungen in dieser Fassung:** vollständig von **Claude** geschrieben, einer KI von Anthropic (in Claude Code). Der Inhaber dieses Projekts hat sich die Funktion gewünscht, auf dem Kobo getestet und Rückmeldungen gegeben, aber keinen Code geschrieben.
 
 Probleme mit dieser Fassung bitte [hier](../../issues) melden, nicht beim Original-Projekt. Es gibt keine Garantie und keinen festen Support.
-
-## Weitere Plugins
-
-- [Comic Display](https://github.com/Akrota/koreader-comic-display): Refresh gegen Ghosting, dunkle Ränder und Uhr für Comics
-- [Levels / Tonwerte](https://github.com/Akrota/koreader-comic-levels): Tonwertkurve für Comics
-- [Comic Panel Zoom](https://github.com/Akrota/koreader-comic-panel-zoom): Panel-für-Panel-Ansicht (Fork von JorgeTheFox)
-- [CBZ Converter](https://github.com/Akrota/koreader-cbz-converter): Comics, PDF und EPUB auf dem Gerät in CBZ umwandeln
-- [Folder to series](https://github.com/Akrota/koreader-folder-to-series): Comic-Ordner zu Reihen mit Bandnummern
-- [Drive Library](https://github.com/Akrota/koreader-drive-library): Google Drive als Cloud-Bibliothek
-- [Story Recall](https://github.com/Akrota/koreader-story-recall): Spoilerfreier KI-Rückblick auf Bücher
-- [Guitar Tab Reader](https://github.com/Akrota/koreader-guitar-tab-reader): Gitarren-Tabs und Chords für E-Ink
-- [Wi-Fi while charging](https://github.com/Akrota/koreader-wifi-while-charging): WLAN anlassen, solange das Gerät lädt
-- [Zen page browser gesture](https://github.com/Akrota/koreader-zen-page-browser-gesture): Geste für den ZenOS-Seitenbrowser
 
 ## Lizenz
 
